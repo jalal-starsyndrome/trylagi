@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>For My Love 💖</title>
+  <style>
+    :root{
+      --txt: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.72);
+      --ring: rgba(255,255,255,.22);
+      --shadow: rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--txt);
+
+      /* Colorful dreamy background */
+      background:
+        radial-gradient(900px 600px at 20% 15%, rgba(255, 105, 180, .35), transparent 55%),
+        radial-gradient(800px 550px at 85% 20%, rgba(0, 255, 255, .25), transparent 55%),
+        radial-gradient(700px 500px at 35% 85%, rgba(255, 215, 0, .20), transparent 60%),
+        radial-gradient(900px 650px at 90% 80%, rgba(138, 43, 226, .25), transparent 60%),
+        linear-gradient(180deg, #060818, #050512);
+    }
+
+    /* Floating sparkle layer */
+    .fxLayer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:1;
+    }
+    .fx{
+      position:absolute;
+      opacity:0;
+      transform: translate(-50%,-50%) scale(.9);
+      animation: floatUp 1.9s ease forwards;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.35));
+      user-select:none;
+      white-space:nowrap;
+    }
+    @keyframes floatUp{
+      0%   { opacity:0; transform:translate(-50%,-50%) scale(.9) rotate(-8deg); }
+      12%  { opacity:.95; }
+      100% { opacity:0; transform:translate(-50%,-190px) scale(1.2) rotate(10deg); }
+    }
+
+    .wrap{
+      width:min(920px, 92vw);
+      padding:18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--ring);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 13px;
+      user-select:none;
+      box-shadow: 0 14px 45px rgba(0,0,0,.22);
+    }
+    .pill b{ color: var(--txt); font-weight: 800; }
+
+    .card{
+      border-radius:26px;
+      border:1px solid var(--ring);
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 90px var(--shadow);
+      overflow:hidden;
+    }
+
+    .stage{
+      padding:18px;
+      display:grid;
+      gap:14px;
+    }
+
+    /* ========= Envelope Scene ========= */
+    .envelopeScene{
+      height: 460px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(600px 300px at 50% 20%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Cute colorful lights in the scene */
+    .glowBlob{
+      position:absolute;
+      width: 220px; height: 220px;
+      border-radius: 999px;
+      filter: blur(30px);
+      opacity: .55;
+      animation: drift 7s ease-in-out infinite alternate;
+    }
+    .g1{ left:-60px; top:-60px; background: rgba(255,105,180,.6); }
+    .g2{ right:-60px; top:40px; background: rgba(0,255,255,.45); animation-delay: -2s; }
+    .g3{ left:30%; bottom:-90px; background: rgba(138,43,226,.55); animation-delay: -4s; }
+    @keyframes drift{
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(35px,25px) scale(1.08); }
+    }
+
+    .envWrap{
+      width: min(620px, 92%);
+      height: 300px;
+      position:relative;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .envBack{
+      position:absolute; inset:0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+
+    .envFront{
+      position:absolute; inset:0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.18);
+      clip-path: polygon(0 40%, 50% 80%, 100% 40%, 100% 100%, 0 100%);
+    }
+
+    .envFlap{
+      position:absolute; inset:0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.24);
+      clip-path: polygon(0 40%, 50% 0, 100% 40%, 50% 78%);
+      transform-origin: 50% 40%;
+      transform: rotateX(0deg);
+      transition: transform .85s cubic-bezier(.2,.95,.15,1);
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,.35));
+    }
+
+    .seal{
+      position:absolute;
+      left:50%; top:62%;
+      transform: translate(-50%,-50%);
+      width: 74px; height: 74px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.30);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.45), rgba(255,255,255,.14) 45%, rgba(255,255,255,.08));
+      box-shadow: 0 20px 50px rgba(0,0,0,.40);
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      letter-spacing:.4px;
+      user-select:none;
+    }
+    .seal span{
+      font-size: 24px;
+      background: linear-gradient(90deg, #ff63c3, #5ef2ff, #ffe066, #b07cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.25));
+    }
+
+    /* Open animation only for the flap */
+    .opened .envFlap{ transform: rotateX(150deg); }
+
+    /* ========= Full Letter Modal ========= */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:grid;
+      place-items:center;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease;
+      padding: 18px;
+    }
+    .modal.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .letterCard{
+      width: min(720px, 94vw);
+      max-height: min(82vh, 760px);
+      border-radius: 26px;
+      border: 1px solid rgba(255,255,255,.25);
+      background:
+        radial-gradient(800px 400px at 30% 10%, rgba(255,105,180,.22), transparent 55%),
+        radial-gradient(700px 400px at 85% 20%, rgba(0,255,255,.18), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .letterHeader{
+      padding: 18px 18px 12px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+    .titleBlock h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .titleBlock .mini{
+      margin-top: 6px;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+    }
+
+    .closeBtn{
+      border:1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.92);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease;
+      user-select:none;
+    }
+    .closeBtn:hover{ background: rgba(255,255,255,.14); }
+    .closeBtn:active{ transform: translateY(1px); }
+
+    .letterBody{
+      padding: 14px 18px 18px;
+      overflow:auto;
+      max-height: calc(min(82vh, 760px) - 70px);
+    }
+    .letterBody p{
+      margin: 0;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 15.2px;
+      color: rgba(255,255,255,.90);
+    }
+
+    .typeCursor{
+      display:inline-block;
+      width: 8px; height: 16px;
+      margin-left: 2px;
+      background: rgba(255,255,255,.70);
+      vertical-align: -2px;
+      animation: blink .9s infinite;
+    }
+    @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.12}}
+
+    /* ========= Controls ========= */
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btnRow{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    button.actionBtn{
+      border:1px solid rgba(255,255,255,.20);
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.92);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 850;
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      box-shadow: 0 12px 30px rgba(0,0,0,.30);
+    }
+    button.actionBtn:hover{ background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.30); }
+    button.actionBtn:active{ transform: translateY(1px); }
+
+    .hint{
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="fxLayer" id="fxLayer"></div>
+
+  <div class="wrap">
+    <div class="top">
+      <div class="pill">💌 <b>For my love</b> — tap the seal to open</div>
+      <div class="pill">Press <b>Space</b> to open • <b>Esc</b> to close</div>
+    </div>
+
+    <div class="card stage">
+      <div class="envelopeScene" id="scene">
+        <div class="glowBlob g1"></div>
+        <div class="glowBlob g2"></div>
+        <div class="glowBlob g3"></div>
+
+        <div class="envWrap" id="envWrap" aria-label="Open the letter">
+          <div class="envBack"></div>
+          <div class="envFront"></div>
+          <div class="envFlap"></div>
+          <div class="seal" id="seal" title="Tap to open"><span>بسم</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="btnRow">
+          <button class="actionBtn" id="openBtn">Open Letter 💖</button>
+          <button class="actionBtn" id="heartsBtn">More Hearts 🤍</button>
+          <button class="actionBtn" id="confettiBtn">Confetti ✨</button>
+        </div>
+        <div class="hint">Tip: click anywhere on the scene for flying hearts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full readable letter -->
+  <div class="modal" id="modal">
+    <div class="letterCard">
+      <div class="letterHeader">
+        <div class="titleBlock">
+          <h2 id="toLine">To: My Love 🤍</h2>
+          <div class="mini">A small note, with duʿāʾ — made just for you.</div>
+        </div>
+        <button class="closeBtn" id="closeBtn">Close ✕</button>
+      </div>
+      <div class="letterBody">
+        <p id="typed"></p><span class="typeCursor" id="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /**********************
+   * EDIT THESE ONLY :)
+   **********************/
+  const receiverName = "My Love 🤍"; // change to her nickname/name
+  const message =
+`Bismillāh.
+
+Happy birthday, my love 🤍✨
+
+On your birthday, I don’t ask for anything grand —
+I ask Allah to protect your heart, ease your worries,
+and guide every step you take.
+
+May He grant you health when you are tired,
+peace when life feels heavy,
+and strength when you doubt yourself.
+
+And for your exams: may Allah place barakah in your time,
+make your understanding clear, and make your effort count.
+May you walk into the exam hall calm, focused, and confident.
+
+I’m grateful for you, today and always.
+May Allah keep you under His care and fill your year with goodness.
+
+Āmīn.
+
+— From someone who loves you and prays for you`;
+  /**********************/
+
+  const fxLayer = document.getElementById("fxLayer");
+  const scene = document.getElementById("scene");
+  const envWrap = document.getElementById("envWrap");
+  const seal = document.getElementById("seal");
+  const openBtn = document.getElementById("openBtn");
+  const heartsBtn = document.getElementById("heartsBtn");
+  const confettiBtn = document.getElementById("confettiBtn");
+
+  const modal = document.getElementById("modal");
+  const closeBtn = document.getElementById("closeBtn");
+  const toLine = document.getElementById("toLine");
+  const typed = document.getElementById("typed");
+  const cursor = document.getElementById("cursor");
+
+  toLine.textContent = "To: " + receiverName;
+
+  let isOpen = false;
+  let typingTimer = null;
+
+  function rand(min, max){ return min + Math.random()*(max-min); }
+
+  function spawnFX(x, y, count=14, mode="hearts"){
+    const hearts = ["🤍","💖","💗","💞","💘","✨","🌸","🫶"];
+    const conf = ["✨","⭐","💛","💜","💙","💚","🩷","🩵"];
+
+    for(let i=0;i<count;i++){
+      const el = document.createElement("div");
+      el.className = "fx";
+      el.textContent = mode === "confetti"
+        ? conf[Math.floor(Math.random()*conf.length)]
+        : hearts[Math.floor(Math.random()*hearts.length)];
+
+      el.style.left = (x + rand(-220, 220)) + "px";
+      el.style.top  = (y + rand(-90, 90)) + "px";
+      el.style.fontSize = rand(14, 30) + "px";
+      el.style.animationDuration = rand(1.2, 2.2) + "s";
+      el.style.filter = `drop-shadow(0 12px 18px rgba(0,0,0,.35))`;
+
+      fxLayer.appendChild(el);
+      setTimeout(()=> el.remove(), 2400);
+    }
+  }
+
+  function typeText(text){
+    clearInterval(typingTimer);
+    typed.textContent = "";
+    cursor.style.display = "inline-block";
+
+    let i=0;
+    typingTimer = setInterval(()=>{
+      typed.textContent += text[i] || "";
+      i++;
+      if(i >= text.length){
+        clearInterval(typingTimer);
+        cursor.style.display = "none";
+      }
+    }, 14);
+  }
+
+  function openLetter(){
+    if(isOpen) return;
+    isOpen = true;
+
+    envWrap.classList.add("opened");
+    modal.classList.add("show");
+
+    // FX burst from center of envelope
+    const r = envWrap.getBoundingClientRect();
+    spawnFX(r.left + r.width/2, r.top + r.height/2, 22, "hearts");
+
+    typeText(message);
+  }
+
+  function closeLetter(){
+    if(!isOpen) return;
+    isOpen = false;
+
+    modal.classList.remove("show");
+    envWrap.classList.remove("opened");
+
+    clearInterval(typingTimer);
+    typed.textContent = "";
+    cursor.style.display = "inline-block";
+  }
+
+  // Open triggers
+  seal.addEventListener("click", (e)=>{ e.stopPropagation(); openLetter(); });
+  envWrap.addEventListener("click", ()=> openLetter());
+  openBtn.addEventListener("click", ()=> openLetter());
+
+  // Close triggers
+  closeBtn.addEventListener("click", ()=> closeLetter());
+  modal.addEventListener("click", (e)=>{
+    if(e.target === modal) closeLetter();
+  });
+
+  // More hearts / confetti buttons
+  heartsBtn.addEventListener("click", ()=>{
+    const r = scene.getBoundingClientRect();
+    spawnFX(r.left + r.width/2, r.top + r.height/2, 26, "hearts");
+  });
+  confettiBtn.addEventListener("click", ()=>{
+    const r = scene.getBoundingClientRect();
+    spawnFX(r.left + r.width/2, r.top + r.height/2, 30, "confetti");
+  });
+
+  // Click anywhere on the scene → hearts
+  scene.addEventListener("click", (e)=>{
+    spawnFX(e.clientX, e.clientY, 14, "hearts");
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e)=>{
+    if(e.code === "Space"){
+      e.preventDefault();
+      isOpen ? closeLetter() : openLetter();
+    }
+    if(e.key === "Escape"){
+      closeLetter();
+    }
+  });
+
+  // Small intro sparkle
+  setTimeout(()=>{
+    const r = scene.getBoundingClientRect();
+    spawnFX(r.left + r.width/2, r.top + r.height/2, 18, "confetti");
+  }, 500);
+</script>
+</body>
+</html>
